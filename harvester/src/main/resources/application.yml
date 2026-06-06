@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/brainfeed
+    username: brainfeed
+    password: ${BRAINFEED_DB_PASSWORD}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  threads:
+    virtual:
+      enabled: true
+
+brainfeed:
+  harvester:
+    poll-interval-seconds: 60
+    fetch-thread-pool-size: 20
+    http-timeout-seconds: 30
+    http-max-retries: 2
+    store-root: ${BRAINFEED_STORE_ROOT:/data/brainfeed-store}
